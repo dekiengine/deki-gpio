@@ -54,23 +54,13 @@ public:
     /// edge. An edge before the call does not end the wait. One task waits on
     /// a pin at a time. False on a timeout, for a pin not being counted, or
     /// on a platform that cannot wait (the default).
-    virtual bool WaitForEdge(int pin, uint32_t timeoutMs)
-    {
-        (void)pin;
-        (void)timeoutMs;
-        return false;
-    }
+    virtual bool WaitForEdge([[maybe_unused]] int pin, [[maybe_unused]] uint32_t timeoutMs) { return false; }
 
     /// Microseconds since `pin`, counted with CountEdges, last saw an edge:
     /// where a panel is in its refresh, from its tearing-effect line. False
     /// before the first edge, for a pin not being counted, or on a platform
     /// that cannot tell (the default).
-    virtual bool TimeSinceEdge(int pin, uint32_t& microseconds)
-    {
-        (void)pin;
-        (void)microseconds;
-        return false;
-    }
+    virtual bool TimeSinceEdge([[maybe_unused]] int pin, [[maybe_unused]] uint32_t& microseconds) { return false; }
 };
 
 }  // namespace DekiGpio
